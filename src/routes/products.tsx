@@ -5,6 +5,7 @@ import PageHero from "@/components/shared/PageHero";
 import { useProductImages, tagLabel } from "@/hooks/useProductImages";
 import { X, Mail, Maximize2, ArrowUpRight, ChevronLeft, ChevronRight, Check, Plus, Share2, FileDown } from "lucide-react";
 import { openCatalogue, warmCatalogue } from "@/lib/catalogueUi";
+import { CATEGORY_REQUEST_EVENT, takeCategoryRequest } from "@/lib/categoryRequest";
 import ShareSheet from "@/components/ui/ShareSheet";
 import { productShareUrl, shortCode } from "@/lib/share";
 import { trackProduct } from "@/lib/track";
@@ -263,6 +264,30 @@ function Products() {
   // Render the catalogue in batches as the visitor scrolls, instead of 100+ cards at once.
   const [count, setCount] = useState(() => savedProductView(viewKey.current)?.count ?? BATCH);
   useEffect(() => { saveProductView(viewKey.current, { filter, count }); }, [filter, count]);
+
+  // Another part of the site can ask for a category (the seasonal "See our Christmas ornaments" button). It is applied once the
+  // products have loaded, and ignored when the category is unknown or has no products, so the page is never left empty.
+  const wantCat = useRef<string | null>(null);
+  const [catAsked, setCatAsked] = useState(0);
+  useEffect(() => {
+    const ask = () => { const c = takeCategoryRequest(); if (c) { wantCat.current = c; setCatAsked((n) => n + 1); } };
+    ask();
+    window.addEventListener(CATEGORY_REQUEST_EVENT, ask);
+    return () => window.removeEventListener(CATEGORY_REQUEST_EVENT, ask);
+  }, []);
+  useEffect(() => {
+    const c = wantCat.current;
+    if (!c || loading) return;
+    wantCat.current = null;
+    if (!allProducts.some((p) => p.category === c)) return;
+    setFilter(c); setCount(BATCH);
+    requestAnimationFrame(() => {
+      const pills = pillsSection.current, grid = gridSection.current;
+      if (!pills || !grid) return;
+      const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72;
+      window.scrollTo({ top: Math.max(0, grid.getBoundingClientRect().top + window.scrollY - navH - pills.offsetHeight), behavior: "smooth" });
+    });
+  }, [catAsked, loading, allProducts.length]);
   const [sentinel, setSentinel] = useState<HTMLDivElement | null>(null);
   const shown = visible.slice(0, count);
   useEffect(() => {

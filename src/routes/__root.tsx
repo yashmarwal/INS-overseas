@@ -15,6 +15,7 @@ import Preloader from "@/components/ui/Preloader";
 import FloatingDock from "@/components/ui/FloatingDock";
 import EnquiryList from "@/components/ui/EnquiryList";
 import VideoBubble from "@/components/ui/VideoBubble";
+import ChristmasHost from "@/components/seasonal/ChristmasHost"; // 1 to 25 December 2026 only; see lib/christmas.ts
 import { useCatalogueUi } from "@/lib/catalogueUi";
 
 // The catalogue dialog and the product data behind it load only after the first click on a "Download catalogue" button.
@@ -123,6 +124,7 @@ function RootComponent() {
         <FloatingDock />
         <EnquiryList />
         <VideoBubble />
+        <ChristmasHost />
         {catalogueUi.everOpened && <Suspense fallback={null}><CatalogueHost /></Suspense>}
       </MotionConfig>
     </QueryClientProvider>
