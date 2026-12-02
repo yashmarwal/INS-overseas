@@ -80,12 +80,12 @@ export default function Navigation() {
           viewTransitionName: open ? undefined : "site-nav",
         }}
       >
-        <div className={`max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-8 xl:px-12 2xl:px-20 flex items-center justify-between gap-6 transition-[padding] duration-300 ${scrolled ? "py-4 lg:py-2.5" : "py-4 lg:py-3.5"}`}>
+        <div className={`max-w-[1400px] min-[1536px]:max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-8 xl:px-12 2xl:px-20 flex items-center justify-between gap-6 transition-[padding] duration-300 ${scrolled ? "py-4 lg:py-2.5" : "py-4 lg:py-3.5"}`}>
           <Link to="/" className="flex items-center gap-2.5 leading-none shrink-0">
             {/* the real INS Overseas crest (gold on transparent), taller than the text so it reads as the brand mark */}
             <img src="/logo-mark.png" alt="" aria-hidden width={39} height={52} className={`shrink-0 h-11 w-auto lg:h-14 -my-3 transition-[filter] duration-500 ${scrolled ? "brightness-[0.72] saturate-150" : ""}`} />
-            {/* from 1024 to 1279 px the nav links fill the bar, so the lettering steps aside (the crest carries the name) to make room for the PDF button */}
-            <div className="lg:max-xl:hidden">
+            {/* from 1024 to 1365 px the nav links, the PDF button and the Enquiry button fill the bar, so the lettering steps aside (the crest carries the name) to make room for them */}
+            <div className="lg:max-[1365px]:hidden">
               <div
                 style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
                 className={`text-[15px] sm:text-lg lg:text-[15px] xl:text-lg tracking-[0.15em] lg:tracking-[0.1em] xl:tracking-[0.1em] min-[1600px]:tracking-[0.15em] whitespace-nowrap ${scrolled ? "text-ink" : "text-cream"}`}
@@ -175,7 +175,7 @@ export default function Navigation() {
           </button>
           <Link
             to="/wholesale"
-            className="group relative overflow-hidden hidden min-[1440px]:inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap h-11 pl-5 pr-1.5 rounded-full uppercase text-[12px] bg-gold text-ink hover:bg-gold-light transition-[background-color,box-shadow] duration-300 hover:shadow-[0_6px_18px_rgba(201,151,58,0.38)]"
+            className="group relative overflow-hidden hidden min-[1200px]:inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap h-11 pl-5 pr-1.5 rounded-full uppercase text-[12px] bg-gold text-ink hover:bg-gold-light transition-[background-color,box-shadow] duration-300 hover:shadow-[0_6px_18px_rgba(201,151,58,0.38)]"
             style={{ fontFamily: "var(--font-body)", fontWeight: 500, letterSpacing: "0.1em" }}
           >
             {/* light sweep: one slow pass across the pill on hover (transform only) */}
